@@ -1,0 +1,121 @@
+﻿@model CloudStockSaaS.Models.Sale
+
+@{
+    ViewData["Title"] = "فاتورة مبيعات";
+    var items = ViewBag.SaleItems as List<CloudStockSaaS.Models.SaleItem>;
+}
+
+<style>
+    /* تصميم مخصص للطباعة */
+    @@media print {
+        .no-print {
+            display: none !important;
+        }
+
+        body {
+            background-color: white !important;
+        }
+
+        .card {
+            border: none !important;
+            box-shadow: none !important;
+        
+        }
+    }
+
+    .invoice-box {
+        max-width: 800px;
+        margin: auto;
+        padding: 30px;
+        border: 1px solid #eee;
+        box-shadow: 0 0 10px rgba(0, 0, 0, .15);
+        background: #fff;
+        border-radius: 10px;
+    }
+
+    .invoice-header {
+        border-bottom: 2px solid var(--navy);
+        padding-bottom: 20px;
+        margin-bottom: 20px;
+    }
+</style>
+
+<div class="container mt-4">
+    <!-- أزرار التحكم (تختفي عند الطباعة) -->
+    <div class="text-center mb-4 no-print">
+        <button onclick="window.print()" class="btn btn-primary btn-lg px-5">🖨️ طباعة الفاتورة</button>
+        <a asp-action="Index" class="btn btn-secondary btn-lg">العودة للقائمة</a>
+    </div>
+
+    <!-- جسم الفاتورة -->
+    <div class="invoice-box">
+        <div class="invoice-header d-flex justify-content-between align-items-center">
+            <div>
+                <h2 style="color: var(--navy); font-weight: bold;">@ViewBag.TenantName</h2>
+                <p class="text-muted mb-0">نظام إدارة المبيعات والمخزون</p>
+            </div>
+            <div class="text-end">
+                <h4 class="text-danger fw-bold">فاتورة مبيعات</h4>
+                <p class="mb-0"><strong>رقم الفاتورة:</strong> @Model.InvoiceNumber</p>
+                <p class="mb-0"><strong>التاريخ:</strong> @Model.CreatedAt.ToLocalTime().ToString("yyyy-MM-dd HH:mm")</p>
+            </div>
+        </div>
+
+        <!-- بيانات العميل -->
+        <div class="mb-4">
+            <h5 class="fw-bold">بيانات العميل:</h5>
+            @if (Model.Customer != null)
+            {
+                <p class="mb-0">الاسم: @Model.Customer.FullName</p>
+                <p>الهاتف: @Model.Customer.Phone</p>
+            }
+            else
+            {
+                <p class="text-muted">عميل نقدي (بدون تسجيل)</p>
+            }
+        </div>
+
+        <!-- جدول المنتجات -->
+        <table class="table table-bordered">
+            <thead class="table-light">
+                <tr>
+                    <th>#</th>
+                    <th>اسم المنتج</th>
+                    <th>الكمية</th>
+                    <th>سعر الوحدة</th>
+                    <th>الإجمالي</th>
+                </tr>
+            </thead>
+            <tbody>
+                @{
+                    int count = 1;
+                    decimal grandTotal = 0;
+                }
+                @foreach (var item in items)
+                {
+                    var lineTotal = item.Quantity * item.UnitPrice;
+                    grandTotal += lineTotal;
+                    <tr>
+                        <td>@count</td>
+                        <td>@item.Product?.ProductName</td>
+                        <td>@item.Quantity</td>
+                        <td>@item.UnitPrice.ToString("N2")</td>
+                        <td>@lineTotal.ToString("N2")</td>
+                    </tr>
+                    count++;
+                }
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="4" class="text-end fw-bold fs-5">الإجمالي الكلي:</td>
+                    <td class="fw-bold fs-5 text-success">@Model.TotalAmount.ToString("N2")</td>
+                </tr>
+            </tfoot>
+        </table>
+
+        <div class="text-center mt-5 text-muted">
+            <p>شكراً لتعاملكم معنا!</p>
+            <small>تم إنشاء هذه الفاتورة آلياً بواسطة CloudStock SaaS</small>
+        </div>
+    </div>
+</div>

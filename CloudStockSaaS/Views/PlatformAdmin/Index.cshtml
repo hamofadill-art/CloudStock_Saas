@@ -1,0 +1,80 @@
+﻿@model IEnumerable<CloudStockSaaS.Models.Tenant>
+
+@{
+    ViewData["Title"] = "إدارة المنصة";
+}
+
+<div class="container mt-5">
+    <!-- العنوان وزر الإضافة -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 style="color: var(--navy); font-weight: bold;">لوحة تحكم مالك المنصة (Super Admin)</h2>
+        <a asp-action="Create" class="btn btn-success px-4">+ إنشاء مؤسسة جديدة</a>
+    </div>
+
+    <!-- جدول عرض المؤسسات -->
+    <div class="card shadow-sm p-4" style="border-radius: 15px;">
+        @if (!Model.Any())
+        {
+            <div class="alert alert-info text-center">
+                لا توجد مؤسسات مسجلة حتى الآن. قم بإنشاء مؤسسة جديدة للبدء.
+            </div>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>رقم المؤسسة</th>
+                            <th>اسم المؤسسة</th>
+                            <th>النطاق (Subdomain)</th>
+                            <th>الحالة</th>
+                            <th>تاريخ الإنشاء</th>
+                            <th>إجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var tenant in Model)
+                        {
+                            <tr>
+                                <td>@tenant.TenantId</td>
+                                <td class="fw-bold" style="color: var(--navy);">@tenant.OrganizationName</td>
+                                <td><span class="badge bg-secondary px-3 py-2">@tenant.Subdomain</span></td>
+                                <td>
+                                    @if (tenant.IsActive)
+                                    {
+                                        <span class="badge bg-success">نشط</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-danger">موقوف</span>
+                                    }
+                                </td>
+                                <td>@tenant.CreatedAt.ToString("yyyy-MM-dd")</td>
+                                <td>
+                                    <!-- 👈 زر عرض التقارير الجديد -->
+                                    <a asp-action="Details" asp-route-id="@tenant.TenantId" class="btn btn-sm btn-info text-white mb-1">
+                                        عرض التقارير
+                                    </a>
+
+                                    <!-- زر تفعيل/إيقاف المؤسسة -->
+                                    <form asp-action="ToggleStatus" asp-route-id="@tenant.TenantId" method="post" class="d-inline">
+                                        @Html.AntiForgeryToken()
+                                        @if (tenant.IsActive)
+                                        {
+                                            <button type="submit" class="btn btn-sm btn-outline-danger mb-1" onclick="return confirm('هل أنت متأكد من إيقاف نشاط هذه المؤسسة؟');">إيقاف النشاط</button>
+                                        }
+                                        else
+                                        {
+                                            <button type="submit" class="btn btn-sm btn-outline-success mb-1">تفعيل النشاط</button>
+                                        }
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+</div>

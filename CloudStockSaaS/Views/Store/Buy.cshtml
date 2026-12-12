@@ -1,0 +1,22 @@
+﻿@model CloudStockSaaS.Models.Product
+@{
+    ViewData["Title"] = "شراء";
+}
+<div class="container py-4" dir="rtl">
+    <div class="card shadow p-4 mx-auto" style="max-width:500px;">
+        <h3 class="text-center">تأكيد الشراء</h3>
+        <div class="text-center">
+            <img src="@Model.ImageUrl" style="width:150px; height:150px; object-fit:cover; border-radius:12px;" />
+            <h4 class="mt-2">@Model.ProductName</h4>
+            <h5 class="text-primary">@Model.SalePrice.ToString("N0") ج.س</h5>
+            <p>متوفر: @Model.Quantity</p>
+        </div>
+        <form method="post">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="id" value="@Model.ProductId" />
+            <label>الكمية</label>
+            <input type="number" name="qty" value="1" min="1" max="@Model.Quantity" class="form-control mb-3" />
+            <button class="btn btn-success w-100">تأكيد الشراء وعرض الفاتورة</button>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,51 @@
+﻿@model CloudStockSaaS.Models.AppUser
+@{
+    ViewData["Title"] = "إضافة كاشير";
+}
+<div class="container py-4" dir="rtl">
+    <h3>إضافة كاشير جديد</h3>
+    <form asp-action="Create" method="post">
+        @Html.AntiForgeryToken()
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label>الاسم الكامل *</label>
+                <input asp-for="FullName" class="form-control" placeholder="مثال: محمد أحمد" required />
+            </div>
+            <div class="col-md-6 mb-3">
+                <label>الإيميل *</label>
+                <input asp-for="Email" type="email" class="form-control" required />
+            </div>
+            <div class="col-md-6 mb-3">
+                <label>رقم التلفون *</label>
+                <input asp-for="Phone" class="form-control" type="tel" placeholder="0912345678" required />
+            </div>
+            <div class="col-md-6 mb-3">
+                <label>كلمة السر *</label>
+                <input asp-for="PasswordHash" type="password" class="form-control" required />
+            </div>
+            <div class="col-md-12 mb-3">
+                <label>العنوان</label>
+                <input asp-for="Address" class="form-control" placeholder="مثال: عطبرة - السوق الكبير" />
+            </div>
+            <div class="col-md-6 mb-3">
+                <label>الراتب الشهري</label>
+                <input asp-for="Salary" type="number" class="form-control" placeholder="0" />
+            </div>
+        </div>
+        <h5 class="mt-3">صلاحيات الكاشير</h5>
+        <div class="form-check mb-2">
+            <input asp-for="CanManageProducts" class="form-check-input" type="checkbox" />
+            <label class="form-check-label">يقدر يدير المنتجات (إضافة / تعديل)</label>
+        </div>
+        <div class="form-check mb-2">
+            <input asp-for="CanViewReports" class="form-check-input" type="checkbox" />
+            <label class="form-check-label">يقدر يشوف التقارير</label>
+        </div>
+        <div class="form-check mb-3">
+            <input asp-for="CanManageCustomers" class="form-check-input" type="checkbox" checked />
+            <label class="form-check-label">يقدر يدير العملاء</label>
+        </div>
+        <button type="submit" class="btn btn-primary px-4">حفظ الكاشير</button>
+        <a asp-action="Index" class="btn btn-secondary">إلغاء</a>
+    </form>
+</div>

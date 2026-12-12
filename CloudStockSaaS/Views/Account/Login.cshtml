@@ -1,0 +1,48 @@
+﻿@model CloudStockSaaS.Models.LoginViewModel
+
+@{
+    ViewData["Title"] = "تسجيل الدخول";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card shadow p-4" style="border-radius: 18px;">
+                <div class="text-center mb-4">
+                    <h2 style="color: var(--navy); font-weight: bold;">مرحباً بك</h2>
+                    <p class="text-muted">قم بتسجيل الدخول إلى حساب مؤسستك</p>
+                </div>
+
+                <form asp-action="Login" method="post">
+                    <!-- رسائل الخطأ -->
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                    <!-- حقل البريد الإلكتروني -->
+                    <div class="mb-3">
+                        <label asp-for="Email" class="form-label">البريد الإلكتروني</label>
+                        <input asp-for="Email" class="form-control" placeholder="admin@example.com" />
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                    </div>
+
+                    <!-- حقل كلمة المرور -->
+                    <div class="mb-4">
+                        <label asp-for="Password" class="form-label">كلمة المرور</label>
+                        <input asp-for="Password" class="form-control" placeholder="********" />
+                        <span asp-validation-for="Password" class="text-danger"></span>
+                    </div>
+
+                    <!-- زر الدخول -->
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary btn-lg" style="border-radius: 10px;">دخول</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

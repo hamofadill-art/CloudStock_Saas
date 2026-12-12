@@ -1,0 +1,48 @@
+﻿@model List<CloudStockSaaS.Models.Product>
+@{
+    ViewData["Title"] = "المتجر";
+}
+<div class="container py-4" dir="rtl">
+    <h3 class="mb-3 fw-bold">🛍️ متجرنا</h3>
+
+    <form method="get" class="row g-2 mb-4">
+        <div class="col-md-10">
+            <input name="search" value="@ViewBag.Search" class="form-control" placeholder="ابحث عن منتج..." />
+        </div>
+        <div class="col-md-2">
+            <button class="btn btn-primary w-100">بحث</button>
+        </div>
+    </form>
+
+    <div class="row">
+        @foreach (var p in Model)
+        {
+            <div class="col-md-3 col-6 mb-4">
+                <div class="card h-100 shadow-sm border-0 rounded-4">
+                    @if (!string.IsNullOrEmpty(p.ImageUrl))
+                    {
+                        <img src="@p.ImageUrl" class="card-img-top" style="height:180px; object-fit:cover; border-radius:16px 16px 0 0;" />
+                    }
+                    else
+                    {
+                        <div class="bg-light d-flex align-items-center justify-content-center" style="height:180px; font-size:40px; border-radius:16px 16px 0 0;">📦</div>
+                    }
+                    <div class="card-body text-center">
+                        <h5 class="card-title fw-bold">@p.ProductName</h5>
+                        <p class="text-muted small">@p.SKU</p>
+                        <h5 class="text-primary fw-bold">@p.SalePrice.ToString("N0") ج.س</h5>
+                        <p class="small @(p.Quantity > 0 ? "text-success" : "text-danger")">
+                            @(p.Quantity > 0 ? $"متوفر: {p.Quantity}" : "نفذت الكمية")
+                        </p>
+                        <a href="#" class="btn btn-success w-100 rounded-3"> شراء</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info text-center">لا توجد منتجات حالياً.</div>
+    }
+</div>

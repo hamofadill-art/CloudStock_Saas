@@ -1,0 +1,51 @@
+﻿@model CloudStockSaaS.Models.AppUser
+@{
+    ViewData["Title"] = "تعديل كاشير";
+}
+<div class="container py-4" dir="rtl">
+    <h3>تعديل بيانات: @Model.FullName</h3>
+    <form asp-action="Edit" method="post">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="UserId" />
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label>الاسم الكامل</label>
+                <input asp-for="FullName" class="form-control" />
+            </div>
+            <div class="col-md-6 mb-3">
+                <label>رقم التلفون</label>
+                <input asp-for="Phone" class="form-control" />
+            </div>
+            <div class="col-md-12 mb-3">
+                <label>العنوان</label>
+                <input asp-for="Address" class="form-control" />
+            </div>
+            <div class="col-md-6 mb-3">
+                <label>الراتب</label>
+                <input asp-for="Salary" type="number" class="form-control" />
+            </div>
+            <div class="col-md-6 mb-3">
+                <label>الحالة</label>
+                <select asp-for="IsActive" class="form-select">
+                    <option value="true">نشط</option>
+                    <option value="false">موقوف</option>
+                </select>
+            </div>
+        </div>
+        <h5>منح صلاحية جديدة</h5>
+        <div class="form-check">
+            <input asp-for="CanManageProducts" class="form-check-input" type="checkbox" />
+            <label class="form-check-label">إدارة المنتجات</label>
+        </div>
+        <div class="form-check">
+            <input asp-for="CanViewReports" class="form-check-input" type="checkbox" />
+            <label class="form-check-label">عرض التقارير</label>
+        </div>
+        <div class="form-check mb-3">
+            <input asp-for="CanManageCustomers" class="form-check-input" type="checkbox" />
+            <label class="form-check-label">إدارة العملاء</label>
+        </div>
+        <button type="submit" class="btn btn-success">حفظ التعديل</button>
+        <a asp-action="Index" class="btn btn-secondary">إلغاء</a>
+    </form>
+</div>

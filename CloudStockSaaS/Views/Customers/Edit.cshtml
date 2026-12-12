@@ -1,0 +1,44 @@
+﻿@model CloudStockSaaS.Models.Customer
+
+@{
+    ViewData["Title"] = "تعديل بيانات العميل";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow p-4" style="border-radius: 15px;">
+                <h3 class="mb-4" style="color: var(--navy);">تعديل بيانات العميل</h3>
+                
+                <form asp-action="Edit" method="post">
+                    <!-- حقل مخفي للـ ID -->
+                    <input type="hidden" asp-for="CustomerId" />
+                    <input type="hidden" asp-for="TenantId" />
+
+                    <div class="mb-3">
+                        <label asp-for="FullName" class="form-label">اسم العميل</label>
+                        <input asp-for="FullName" class="form-control" required />
+                        <span asp-validation-for="FullName" class="text-danger"></span>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label asp-for="Phone" class="form-label">رقم الهاتف</label>
+                        <input asp-for="Phone" class="form-control" dir="ltr" />
+                        <span asp-validation-for="Phone" class="text-danger"></span>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary">حفظ التعديلات</button>
+                        <a asp-action="Index" class="btn btn-light">إلغاء</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

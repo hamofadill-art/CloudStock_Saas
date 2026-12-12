@@ -1,0 +1,111 @@
+﻿@model IEnumerable<CloudStockSaaS.Models.Sale>
+
+@{
+    ViewData["Title"] = "تقارير المؤسسة";
+}
+
+<div class="container mt-4">
+    <!-- رأس الصفحة -->
+    <div class="d-flex justify-content-between align-items-center mb-4 border-bottom pb-3">
+        <div>
+            <h2 style="color: var(--navy); font-weight: bold;">
+                تقارير مؤسسة: @ViewBag.TenantName
+                @if (ViewBag.IsActive)
+                {
+                    <span class="badge bg-success fs-6 align-middle ms-2">نشط</span>
+                }
+                else
+                {
+                    <span class="badge bg-danger fs-6 align-middle ms-2">موقوف</span>
+                }
+            </h2>
+            <p class="text-muted mb-0">النطاق المختصر: @ViewBag.Subdomain</p>
+        </div>
+        <a asp-action="Index" class="btn btn-outline-secondary">عودة لقائمة المؤسسات</a>
+    </div>
+
+    <!-- بطاقات الإحصائيات -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card p-3 shadow-sm border-start border-primary border-4">
+                <h6 class="text-muted">إجمالي المنتجات</h6>
+                <h3 class="fw-bold">@ViewBag.TotalProducts</h3>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card p-3 shadow-sm border-start border-success border-4">
+                <h6 class="text-muted">إجمالي العملاء</h6>
+                <h3 class="fw-bold">@ViewBag.TotalCustomers</h3>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card p-3 shadow-sm border-start border-warning border-4">
+                <h6 class="text-muted">إجمالي المبيعات (الإيرادات)</h6>
+                <h3 class="fw-bold text-success">@ViewBag.TotalSalesAmount.ToString("N2") ج.س</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- جدول آخر الفواتير -->
+        <div class="col-md-7">
+            <div class="card shadow-sm p-4 mb-4" style="border-radius: 15px;">
+                <h5 class="mb-3 fw-bold">آخر الفواتير</h5>
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>رقم الفاتورة</th>
+                            <th>العميل</th>
+                            <th>المبلغ</th>
+                            <th>التاريخ</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (!Model.Any())
+                        {
+                            <tr><td colspan="4" class="text-center text-muted">لا توجد فواتير.</td></tr>
+                        }
+                        @foreach (var sale in Model)
+                        {
+                            <tr>
+                                <td class="fw-bold">@sale.InvoiceNumber</td>
+                                <td>@(sale.Customer?.FullName ?? "عميل نقدي")</td>
+                                <td class="text-success fw-bold">@sale.TotalAmount.ToString("N2")</td>
+                                <td>@sale.CreatedAt.ToLocalTime().ToString("yyyy-MM-dd")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- جدول مستخدمي المؤسسة -->
+        <div class="col-md-5">
+            <div class="card shadow-sm p-4 mb-4" style="border-radius: 15px;">
+                <h5 class="mb-3 fw-bold">مستخدمو المؤسسة</h5>
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>الاسم</th>
+                            <th>الصلاحية</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var user in ViewBag.Users as List<CloudStockSaaS.Models.AppUser>)
+                        {
+                            <tr>
+                                <td>
+                                    @user.FullName <br />
+                                    <small class="text-muted">@user.Email</small>
+                                </td>
+                                <td>
+                                    <span class="badge bg-info text-dark">@user.Role</span>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

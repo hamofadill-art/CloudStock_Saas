@@ -1,0 +1,41 @@
+﻿@model CloudStockSaaS.Models.Customer
+@{
+    ViewData["Title"] = "إضافة عميل";
+}
+<div class="container py-4" dir="rtl">
+    <h3>إضافة عميل جديد</h3>
+    <form asp-action="Create" method="post">
+        @Html.AntiForgeryToken()
+
+        <div class="mb-3">
+            <label>اسم العميل</label>
+            <input asp-for="FullName" class="form-control" placeholder="مثال: أحمد محمد" />
+            <span asp-validation-for="FullName" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label>رقم العميل / التلفون *</label>
+            <input asp-for="Phone" class="form-control"
+                   type="number"
+                   inputmode="numeric"
+                   min="0"
+                   placeholder="مثال: 0912345678" />
+            <small class="text-muted">أرقام فقط - ما بيقبل اسم أو حروف</small>
+            <br />
+            <span asp-validation-for="Phone" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label>الإيميل (اختياري)</label>
+            <input asp-for="Email" class="form-control" type="email" />
+        </div>
+
+        <div class="mb-3">
+            <label>العنوان (اختياري)</label>
+            <input asp-for="Address" class="form-control" />
+        </div>
+
+        <button type="submit" class="btn btn-primary">حفظ العميل</button>
+        <a asp-action="Index" class="btn btn-secondary">إلغاء</a>
+    </form>
+</div>

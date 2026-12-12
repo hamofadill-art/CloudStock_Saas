@@ -1,0 +1,19 @@
+﻿@model CloudStockSaaS.Models.Product
+
+@{
+    ViewData["Title"] = "تأكيد الحذف";
+}
+
+<div class="container mt-5">
+    <div class="alert alert-danger">
+        <h3>هل أنت متأكد من حذف هذا المنتج؟</h3>
+        <p>اسم المنتج: <strong>@Model.ProductName</strong></p>
+        <p>السعر: @Model.SalePrice</p>
+    </div>
+
+    <form asp-action="Delete" method="post">
+        <input type="hidden" asp-for="ProductId" />
+        <button type="submit" class="btn btn-danger">نعم، احذف</button>
+        <a asp-action="Index" class="btn btn-secondary">إلغاء</a>
+    </form>
+</div>

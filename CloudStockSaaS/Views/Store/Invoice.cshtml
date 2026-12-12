@@ -1,0 +1,24 @@
+﻿@model CloudStockSaaS.Models.Product
+@{
+    ViewData["Title"] = "الفاتورة";
+}
+<div class="container py-4" dir="rtl">
+    <div class="card shadow p-4 mx-auto" style="max-width:500px;">
+        <h3 class="text-center fw-bold">🧾 فاتورة شراء</h3>
+        <hr />
+        <div class="text-center mb-3">
+            @if (!string.IsNullOrEmpty(Model.ImageUrl))
+            {
+                <img src="@Model.ImageUrl" style="width:120px; height:120px; object-fit:cover; border-radius:12px;" />
+            }
+            <h4 class="mt-2">@Model.ProductName</h4>
+        </div>
+        <table class="table">
+            <tr><td>سعر الوحدة</td><td class="fw-bold">@Model.SalePrice.ToString("N0") ج.س</td></tr>
+            <tr><td>الكمية</td><td class="fw-bold">@ViewBag.Qty</td></tr>
+            <tr><td>الإجمالي</td><td class="fw-bold text-primary fs-5">@ViewBag.Total.ToString("N0") ج.س</td></tr>
+        </table>
+        <div class="alert alert-success text-center">تمت عملية الشراء بنجاح ✅<br />المخزون المتبقي: @Model.Quantity</div>
+        <a asp-action="Index" class="btn btn-primary w-100">العودة للمتجر</a>
+    </div>
+</div>

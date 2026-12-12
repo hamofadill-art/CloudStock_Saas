@@ -1,0 +1,67 @@
+﻿@model CloudStockSaaS.Models.RegisterViewModel
+
+@{
+    ViewData["Title"] = "إنشاء حساب جديد";
+}
+
+<div class="container mt-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+            <div class="card shadow p-4" style="border-radius: 15px;">
+                <div class="text-center mb-4">
+                    <h2 style="color: var(--navy); font-weight: bold;">انضم إلى CloudStock</h2>
+                    <p class="text-muted">أنشئ متجرك السحابي في دقيقة واحدة</p>
+                </div>
+
+                <form asp-action="Register" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                    <h5 class="text-primary border-bottom pb-2 mb-3">1. بيانات المتجر</h5>
+                    
+                    <div class="mb-3">
+                        <label asp-for="OrganizationName" class="form-label"></label>
+                        <input asp-for="OrganizationName" class="form-control" placeholder="مثال: متجر الأمل" />
+                        <span asp-validation-for="OrganizationName" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="Subdomain" class="form-label"></label>
+                        <input asp-for="Subdomain" class="form-control" placeholder="مثال: alamal" dir="ltr" />
+                        <span asp-validation-for="Subdomain" class="text-danger"></span>
+                    </div>
+
+                    <h5 class="text-primary border-bottom pb-2 mb-3 mt-4">2. بيانات المدير (حسابك)</h5>
+
+                    <div class="mb-3">
+                        <label asp-for="FullName" class="form-label"></label>
+                        <input asp-for="FullName" class="form-control" placeholder="مثال: محمد أحمد" />
+                        <span asp-validation-for="FullName" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Email" class="form-label"></label>
+                        <input asp-for="Email" class="form-control" placeholder="admin@example.com" dir="ltr" />
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="Password" class="form-label"></label>
+                        <input asp-for="Password" class="form-control" placeholder="********" dir="ltr" />
+                        <span asp-validation-for="Password" class="text-danger"></span>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-success btn-lg">إنشاء الحساب والمتجر</button>
+                        <a asp-action="Login" class="btn btn-light">لديك حساب بالفعل؟ سجل الدخول</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

@@ -1,0 +1,63 @@
+﻿@model CloudStockSaaS.Models.CreateTenantViewModel
+
+@{
+    ViewData["Title"] = "إضافة مؤسسة جديدة";
+}
+
+<div class="container mt-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+            <div class="card shadow p-4" style="border-radius: 15px;">
+                <h3 class="mb-4" style="color: var(--navy); font-weight: bold;">إنشاء مؤسسة (Tenant) جديدة</h3>
+                
+                <form asp-action="Create" method="post">
+                    
+                    <h5 class="text-primary border-bottom pb-2 mb-3">1. بيانات المتجر</h5>
+                    
+                    <div class="mb-3">
+                        <label asp-for="OrganizationName" class="form-label"></label>
+                        <input asp-for="OrganizationName" class="form-control" placeholder="مثال: متجر بورتسودان" />
+                        <span asp-validation-for="OrganizationName" class="text-danger"></span>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label asp-for="Subdomain" class="form-label"></label>
+                        <input asp-for="Subdomain" class="form-control" placeholder="مثال: portsudan" />
+                        <span asp-validation-for="Subdomain" class="text-danger"></span>
+                    </div>
+
+                    <h5 class="text-primary border-bottom pb-2 mb-3 mt-4">2. بيانات مدير المتجر</h5>
+
+                    <div class="mb-3">
+                        <label asp-for="AdminFullName" class="form-label"></label>
+                        <input asp-for="AdminFullName" class="form-control" placeholder="مثال: أحمد علي" />
+                        <span asp-validation-for="AdminFullName" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="AdminEmail" class="form-label"></label>
+                        <input asp-for="AdminEmail" class="form-control" placeholder="admin@example.com" dir="ltr" />
+                        <span asp-validation-for="AdminEmail" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="AdminPassword" class="form-label"></label>
+                        <input asp-for="AdminPassword" class="form-control" placeholder="********" dir="ltr" />
+                        <span asp-validation-for="AdminPassword" class="text-danger"></span>
+                    </div>
+
+                    <div class="d-grid gap-2 mt-4">
+                        <button type="submit" class="btn btn-success btn-lg">حفظ المؤسسة وإنشاء الحساب</button>
+                        <a asp-action="Index" class="btn btn-light">إلغاء</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

@@ -1,0 +1,41 @@
+﻿@{
+    ViewData["Title"] = "فاتورة جديدة";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow p-4" style="border-radius: 15px;">
+                <h3 class="mb-4" style="color: var(--navy);">إنشاء فاتورة مبيعات</h3>
+                
+                <form asp-action="Create" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                    <div class="mb-3">
+                        <label class="form-label">اختر المنتج</label>
+                        <select name="productId" class="form-select" asp-items="ViewBag.Products" required>
+                            <option value="">-- اختر منتجاً --</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">الكمية المطلوبة</label>
+                        <input type="number" name="quantity" class="form-control" value="1" min="1" required />
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label">العميل (اختياري)</label>
+                        <select name="customerId" class="form-select" asp-items="ViewBag.Customers">
+                            <option value="">-- بدون عميل --</option>
+                        </select>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-success">حفظ الفاتورة وخصم المخزون</button>
+                        <a asp-action="Index" class="btn btn-light">إلغاء</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
